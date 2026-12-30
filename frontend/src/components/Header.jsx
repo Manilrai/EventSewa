@@ -1,8 +1,11 @@
 import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import { categories } from '../data/options.js'
 import logo from '../assets/logo-mark.svg'
 
 export default function Header() {
+  const { user, logout } = useAuth()
+
   return (
     <header className="border-b border-espresso/15">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2.5">
@@ -18,12 +21,25 @@ export default function Header() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-4 font-semibold">
-          <NavLink to="/login" className="hover:underline">
-            Log in
-          </NavLink>
-          <NavLink to="/register" className="rounded-sm border border-burgundy px-3 py-1.5 text-burgundy hover:bg-burgundy hover:text-ivory">
-            Register
-          </NavLink>
+          {user ? (
+            <>
+              <NavLink to={`/${user.role}`} className="hover:underline">
+                {user.fullName}
+              </NavLink>
+              <button onClick={logout} className="cursor-pointer rounded-sm border border-burgundy px-3 py-1.5 text-burgundy hover:bg-burgundy hover:text-ivory">
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className="hover:underline">
+                Log in
+              </NavLink>
+              <NavLink to="/register" className="rounded-sm border border-burgundy px-3 py-1.5 text-burgundy hover:bg-burgundy hover:text-ivory">
+                Register
+              </NavLink>
+            </>
+          )}
         </div>
       </div>
     </header>
