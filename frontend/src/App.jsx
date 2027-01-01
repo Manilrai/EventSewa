@@ -3,11 +3,16 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import CreditsPage from './pages/CreditsPage.jsx'
+import EventFormPage from './pages/EventFormPage.jsx'
+import EventPage from './pages/EventPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotReadyPage from './pages/NotReadyPage.jsx'
 import OrganiserDashboard from './pages/OrganiserDashboard.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+
+// Puts a page behind login. Only organisers can open it.
+const forOrganiser = (page) => <ProtectedRoute role="organiser">{page}</ProtectedRoute>
 
 export default function App() {
   return (
@@ -19,14 +24,10 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route
-              path="/organiser"
-              element={
-                <ProtectedRoute role="organiser">
-                  <OrganiserDashboard />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/organiser" element={forOrganiser(<OrganiserDashboard />)} />
+            <Route path="/events/new" element={forOrganiser(<EventFormPage />)} />
+            <Route path="/events/:eventId" element={forOrganiser(<EventPage />)} />
+            <Route path="/events/:eventId/edit" element={forOrganiser(<EventFormPage />)} />
             <Route path="/credits" element={<CreditsPage />} />
             <Route path="*" element={<NotReadyPage />} />
           </Routes>

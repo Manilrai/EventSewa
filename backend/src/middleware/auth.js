@@ -20,3 +20,11 @@ export async function requireLogin(req, res, next) {
   req.user = user
   next()
 }
+
+// Stops vendors and administrators from using organiser pages. Use it after requireLogin.
+export function requireOrganiser(req, res, next) {
+  if (req.user.role !== 'organiser') {
+    return res.status(403).json({ message: 'Only organisers can do this.' })
+  }
+  next()
+}
