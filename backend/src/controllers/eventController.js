@@ -1,15 +1,11 @@
 import Event from '../models/Event.js'
 import QuoteRequest from '../models/QuoteRequest.js'
+import { dateText, today } from '../utils/today.js'
 
 // Takes only the fields that an organiser is allowed to fill in.
 function readEventDetails(body = {}) {
   const { title, eventType, eventDate, location, guestCount, budget, requiredServices } = body
   return { title, eventType, eventDate, location, guestCount, budget, requiredServices }
-}
-
-// Today's date in Nepal, written like 2027-01-31.
-function today() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kathmandu' })
 }
 
 // Saves the event. If a field is wrong, it sends back the first message from the model.
@@ -18,7 +14,7 @@ async function saveEvent(event, res, status) {
   if (error) {
     return res.status(400).json({ message: Object.values(error.errors)[0].message })
   }
-  if (event.eventDate.toISOString().slice(0, 10) < today()) {
+  if (dateText(event.eventDate) < today()) {
     return res.status(400).json({ message: 'The date has already passed.' })
   }
 
@@ -57,5 +53,17 @@ export async function cancelEvent(req, res) {
 
   // Vendors should not reply to an event that is cancelled.
   await QuoteRequest.updateMany({ eventId: req.event._id, status: 'Pending' }, { status: 'Cancelled' })
+  res.json({ event: req.event })
+}
+
+export async function completeEvent(req, res) {
+  if (req.event.status !== 'Confirmed') {
+    return res.status(409).json({ message: 'Only a confirmed event can be completed.' })
+  }
+  if (dateText(req.event.eventDate) > today()) {
+    return res.status(409).json({ message: 'You can complete the event on its date or later.' })
+  }
+  req.event.status = 'Completed'
+  await req.event.save()
   res.json({ event: req.event })
 }

@@ -16,8 +16,8 @@ function sortForComparing(quoteRequests) {
 }
 
 // The quotation part of the event page. setEvent updates the event page after the event is confirmed.
-export default function EventQuotations({ event, setEvent, canChange }) {
-  const [quoteRequests, setQuoteRequests] = useState([])
+// The list is kept in the event page, because the budget and the tasks use it too.
+export default function EventQuotations({ event, setEvent, quoteRequests, setQuoteRequests, canChange }) {
   const [message, setMessage] = useState('Loading quotations...')
   const address = `/events/${event._id}/quote-requests`
 
@@ -30,7 +30,7 @@ export default function EventQuotations({ event, setEvent, canChange }) {
         setMessage('')
       })
       .catch(() => setMessage('The quotations could not be loaded.'))
-  }, [address, event.status])
+  }, [address, event.status, setQuoteRequests])
 
   // Does one action, then loads the list again so the page shows the new status.
   async function run(question, action) {

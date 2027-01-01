@@ -1,6 +1,14 @@
 import { Router } from 'express'
-import { cancelEvent, createEvent, getEvent, listEvents, updateEvent } from '../controllers/eventController.js'
+import {
+  cancelEvent,
+  completeEvent,
+  createEvent,
+  getEvent,
+  listEvents,
+  updateEvent,
+} from '../controllers/eventController.js'
 import { confirmEvent, listQuoteRequests } from '../controllers/quoteController.js'
+import { createTask, listTasks } from '../controllers/taskController.js'
 import { requireLogin, requireOrganiser } from '../middleware/auth.js'
 import { loadEvent } from '../middleware/event.js'
 
@@ -15,5 +23,8 @@ router.put('/:eventId', loadEvent, updateEvent)
 router.post('/:eventId/cancel', loadEvent, cancelEvent)
 router.post('/:eventId/confirm', loadEvent, confirmEvent)
 router.get('/:eventId/quote-requests', loadEvent, listQuoteRequests)
+router.post('/:eventId/complete', loadEvent, completeEvent)
+router.get('/:eventId/tasks', loadEvent, listTasks)
+router.post('/:eventId/tasks', loadEvent, createTask)
 
 export default router
