@@ -10,6 +10,8 @@ import LoginPage from './pages/LoginPage.jsx'
 import NotReadyPage from './pages/NotReadyPage.jsx'
 import OrganiserDashboard from './pages/OrganiserDashboard.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import VendorPage from './pages/VendorPage.jsx'
+import VendorsPage from './pages/VendorsPage.jsx'
 
 // Puts a page behind login. Only organisers can open it.
 const forOrganiser = (page) => <ProtectedRoute role="organiser">{page}</ProtectedRoute>
@@ -22,6 +24,8 @@ export default function App() {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/vendors" element={<VendorsPage />} />
+            <Route path="/vendors/:vendorId" element={<VendorPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/organiser" element={forOrganiser(<OrganiserDashboard />)} />
