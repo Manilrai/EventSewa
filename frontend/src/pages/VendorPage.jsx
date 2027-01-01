@@ -26,9 +26,13 @@ export default function VendorPage() {
           <p className="mt-1 font-semibold">{vendor.category} in {vendor.serviceArea}</p>
           <p>{vendor.size}</p>
           <p className="mt-4">{vendor.description}</p>
-          <p className="mt-4 font-semibold">
-            {vendor.availability === 'Available' ? 'Taking bookings' : 'Not taking bookings now'}
-          </p>
+          {vendor.availability === 'Available' ? (
+            <Link to={`/vendors/${vendorId}/request`} className="mt-6 inline-block rounded-sm bg-coral px-5 py-2 text-[19px] font-bold text-white hover:bg-burgundy">
+              Request a quotation
+            </Link>
+          ) : (
+            <p className="mt-4 font-semibold">Not taking bookings now</p>
+          )}
         </div>
       </div>
     </>

@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import NotReadyPage from './pages/NotReadyPage.jsx'
 import OrganiserDashboard from './pages/OrganiserDashboard.jsx'
+import QuoteRequestPage from './pages/QuoteRequestPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import VendorPage from './pages/VendorPage.jsx'
 import VendorsPage from './pages/VendorsPage.jsx'
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/vendors" element={<VendorsPage />} />
             <Route path="/vendors/:vendorId" element={<VendorPage />} />
+            <Route path="/vendors/:vendorId/request" element={forOrganiser(<QuoteRequestPage />)} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/organiser" element={forOrganiser(<OrganiserDashboard />)} />

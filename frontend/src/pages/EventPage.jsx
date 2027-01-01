@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import EventQuotations from '../components/EventQuotations.jsx'
 import { api } from '../services/api.js'
 import { rupees, shortDate } from '../services/format.js'
 
@@ -58,6 +59,8 @@ export default function EventPage() {
         </div>
       )}
       {message && <p role="alert" className="mt-4 font-semibold">{message}</p>}
+
+      <EventQuotations event={event} setEvent={setEvent} canChange={canChange} />
     </>
   )
 }

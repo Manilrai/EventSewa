@@ -1,4 +1,5 @@
 import Event from '../models/Event.js'
+import QuoteRequest from '../models/QuoteRequest.js'
 
 // Takes only the fields that an organiser is allowed to fill in.
 function readEventDetails(body = {}) {
@@ -53,5 +54,8 @@ export async function cancelEvent(req, res) {
   }
   req.event.status = 'Cancelled'
   await req.event.save()
+
+  // Vendors should not reply to an event that is cancelled.
+  await QuoteRequest.updateMany({ eventId: req.event._id, status: 'Pending' }, { status: 'Cancelled' })
   res.json({ event: req.event })
 }

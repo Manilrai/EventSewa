@@ -1,3 +1,4 @@
+// An option is a word, or an object such as { value: 'id of the event', label: 'name of the event' }.
 export default function SelectField({ id, label, options, placeholder, ...selectProps }) {
   return (
     <div>
@@ -10,7 +11,7 @@ export default function SelectField({ id, label, options, placeholder, ...select
       >
         <option value="">{placeholder}</option>
         {options.map((option) => (
-          <option key={option} value={option}>{option}</option>
+          <option key={option.value ?? option} value={option.value ?? option}>{option.label ?? option}</option>
         ))}
       </select>
     </div>
